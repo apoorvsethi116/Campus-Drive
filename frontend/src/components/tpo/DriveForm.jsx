@@ -25,6 +25,7 @@ function toFormState(drive) {
       jobRole: "",
       description: "",
       location: "",
+      requiredSkills: "",
       employmentType: "FULL_TIME",
       ctc: "",
       minCGPA: "",
@@ -44,6 +45,7 @@ function toFormState(drive) {
     jobRole: drive.jobRole,
     description: drive.description,
     location: drive.location,
+    requiredSkills: (drive.requiredSkills || []).join(", "),
     employmentType: drive.employmentType,
     ctc: String(drive.ctc),
     minCGPA: String(drive.eligibilityCriteria.minCGPA),
@@ -141,6 +143,7 @@ export function DriveForm({ initialDrive, onSubmit, isSubmitting, submitLabel, s
       jobRole: form.jobRole,
       description: form.description,
       location: form.location,
+      requiredSkills: form.requiredSkills.split(",").map((s) => s.trim()).filter(Boolean),
       employmentType: form.employmentType,
       ctc: Number(form.ctc),
       eligibilityCriteria: {
@@ -184,6 +187,7 @@ export function DriveForm({ initialDrive, onSubmit, isSubmitting, submitLabel, s
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Input id="requiredSkills" name="requiredSkills" label="Required skills (used for AI preparation plans)" value={form.requiredSkills} onChange={handleChange} placeholder="Comma-separated, e.g. Java, SQL, Data Structures" />
         <Input id="location" name="location" label="Location" value={form.location} onChange={handleChange} error={fieldErrors.location} />
         <Select
           id="employmentType"

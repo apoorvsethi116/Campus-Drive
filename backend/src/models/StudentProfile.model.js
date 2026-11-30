@@ -67,6 +67,36 @@ const studentProfileSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    // Optional richer profile data used by the AI planner / interviewer.
+    projects: {
+      type: [
+        new mongoose.Schema(
+          {
+            title: { type: String, trim: true, required: true, maxlength: 120 },
+            description: { type: String, trim: true, default: "", maxlength: 600 },
+            techStack: { type: [String], default: [] },
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+      validate: { validator: (a) => a.length <= 10, message: "At most 10 projects" },
+    },
+    experience: {
+      type: [
+        new mongoose.Schema(
+          {
+            role: { type: String, trim: true, required: true, maxlength: 120 },
+            organization: { type: String, trim: true, default: "", maxlength: 120 },
+            description: { type: String, trim: true, default: "", maxlength: 600 },
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+      validate: { validator: (a) => a.length <= 10, message: "At most 10 experience entries" },
+    },
+    resumeSummary: { type: String, trim: true, default: "", maxlength: 3000 },
     profileCompleted: {
       type: Boolean,
       default: false,

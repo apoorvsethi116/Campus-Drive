@@ -21,4 +21,15 @@ export const env = {
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
   nodeEnv: process.env.NODE_ENV || "development",
   isProduction: process.env.NODE_ENV === "production",
+  ai: {
+    provider: process.env.AI_PROVIDER || "groq",
+    groqApiKey: process.env.GROQ_API_KEY || "",
+    groqModel: process.env.GROQ_MODEL || "",
+    groqBaseUrl: process.env.GROQ_API_BASE_URL || "",
+    timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 30000,
+    maxRetries: Number(process.env.AI_MAX_RETRIES ?? 2),
+    // Per-user cap on LLM-backed requests, protects the Groq quota.
+    rateLimitMax: Number(process.env.AI_RATE_LIMIT_MAX) || 20,
+    rateLimitWindowMs: Number(process.env.AI_RATE_LIMIT_WINDOW_MS) || 10 * 60 * 1000,
+  },
 };

@@ -43,6 +43,9 @@ export const createDriveValidator = [
     .isFloat({ min: 0, max: 100 })
     .withMessage("minTwelfthPercentage must be a number between 0 and 100"),
 
+  body("requiredSkills").optional().isArray({ max: 30 }).withMessage("Required skills must be a list (max 30)"),
+  body("requiredSkills.*").optional().isString().trim().notEmpty().withMessage("Each required skill must be a non-empty string"),
+
   body("deadline").isISO8601().withMessage("Deadline must be a valid date"),
   body("driveDate").isISO8601().withMessage("Drive date must be a valid date"),
 
@@ -110,6 +113,9 @@ export const updateDriveValidator = [
     .optional()
     .isFloat({ min: 0, max: 100 })
     .withMessage("minTwelfthPercentage must be a number between 0 and 100"),
+
+  body("requiredSkills").optional().isArray({ max: 30 }).withMessage("Required skills must be a list (max 30)"),
+  body("requiredSkills.*").optional().isString().trim().notEmpty().withMessage("Each required skill must be a non-empty string"),
 
   body("deadline").optional().isISO8601().withMessage("Deadline must be a valid date"),
   body("driveDate").optional().isISO8601().withMessage("Drive date must be a valid date"),

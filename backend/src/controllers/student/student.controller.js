@@ -15,6 +15,10 @@ const EDITABLE_PROFILE_FIELDS = [
   "resumeUrl",
   "skills",
   "collegeId",
+  "graduationYear",
+  "projects",
+  "experience",
+  "resumeSummary",
 ];
 
 const REQUIRED_FOR_COMPLETION = [
@@ -75,7 +79,8 @@ export const listDrives = asyncHandler(async (req, res) => {
 
   const query = { status: "OPEN" };
   if (search) {
-    const searchRegex = new RegExp(search, "i");
+    // Escape user input: it was previously passed straight into RegExp (regex injection / ReDoS).
+    const searchRegex = new RegExp(String(search).slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
     query.$or = [{ companyName: searchRegex }, { jobRole: searchRegex }];
   }
 
@@ -105,7 +110,8 @@ export const getDriveDetails = asyncHandler(async (req, res) => {
     throw new AppError("Student profile not found for this account", 404);
   }
 
-  const drive = await PlacementDrive.findById(req.params.driveId);
+  // DRAFT drives are not yet published; students must not see them.
+  const drive = await PlacementDrive.findOne({ _id: req.params.driveId, status: { $ne: "DRAFT" } });
   if (!drive) {
     throw new AppError("Placement drive not found", 404);
   }

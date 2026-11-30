@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { MapPin, Calendar, Clock, ArrowLeft } from "lucide-react";
+import { MapPin, Calendar, Clock, ArrowLeft, Sparkles } from "lucide-react";
 import { studentService } from "../../services/student.service.js";
 import { EligibilityBadge } from "../../components/student/EligibilityBadge.jsx";
 import { EligibilityChecklist } from "../../components/student/EligibilityChecklist.jsx";
@@ -133,6 +133,23 @@ export function DriveDetails() {
             Please add your resume before applying.{" "}
             <Link to="/student/profile" className="font-medium underline">
               Add resume
+            </Link>
+          </div>
+        )}
+
+        {drive.status === "OPEN" && (
+          <div className="mt-6">
+            <Link
+              to={`/student/plans/${drive._id}`}
+              className="inline-flex items-center gap-2 rounded-lg border border-brand-500 px-4 py-2.5 text-sm font-medium text-brand-700 hover:bg-brand-50"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> AI Preparation Plan
+            </Link>{" "}
+            <Link
+              to={`/student/interviews/new?driveId=${drive._id}`}
+              className="ml-2 inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Practice mock interview
             </Link>
           </div>
         )}

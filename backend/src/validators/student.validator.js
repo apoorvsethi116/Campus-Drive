@@ -40,4 +40,17 @@ export const updateProfileValidator = [
   body("skills.*").optional().isString().trim().notEmpty().withMessage("Each skill must be a non-empty string"),
 
   body("collegeId").optional().trim(),
+
+  body("graduationYear").optional().isInt({ min: 2000, max: 2100 }).withMessage("Graduation year looks invalid"),
+
+  body("projects").optional().isArray({ max: 10 }).withMessage("Projects must be a list (max 10)"),
+  body("projects.*.title").optional().isString().trim().notEmpty().isLength({ max: 120 }).withMessage("Each project needs a title (max 120 chars)"),
+  body("projects.*.description").optional().isString().isLength({ max: 600 }).withMessage("Project description max 600 chars"),
+  body("projects.*.techStack").optional().isArray().withMessage("Project techStack must be a list"),
+
+  body("experience").optional().isArray({ max: 10 }).withMessage("Experience must be a list (max 10)"),
+  body("experience.*.role").optional().isString().trim().notEmpty().isLength({ max: 120 }).withMessage("Each experience needs a role (max 120 chars)"),
+  body("experience.*.description").optional().isString().isLength({ max: 600 }).withMessage("Experience description max 600 chars"),
+
+  body("resumeSummary").optional().isString().isLength({ max: 3000 }).withMessage("Resume summary max 3000 chars"),
 ];

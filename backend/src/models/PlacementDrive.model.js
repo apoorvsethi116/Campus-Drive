@@ -83,6 +83,10 @@ const placementDriveSchema = new mongoose.Schema(
       type: eligibilityCriteriaSchema,
       required: true,
     },
+    requiredSkills: {
+      type: [String],
+      default: [],
+    },
     deadline: {
       type: Date,
       required: [true, "Application deadline is required"],

@@ -216,6 +216,7 @@ async function seedDrives(tpo, recruiter1, recruiter2) {
     {
       companyName: "TechNova Solutions",
       jobRole: "Software Engineer",
+      requiredSkills: ["Data Structures", "Algorithms", "JavaScript", "SQL", "OOP"],
       description:
         "Full-stack development role working on TechNova's core SaaS platform. Involves React on the frontend and Node.js services on the backend.",
       location: "Bengaluru",
@@ -237,6 +238,7 @@ async function seedDrives(tpo, recruiter1, recruiter2) {
     {
       companyName: "FinEdge Analytics",
       jobRole: "Data Analyst",
+      requiredSkills: ["SQL", "Python", "Statistics", "Excel", "Data Visualization"],
       description:
         "Analyze financial datasets and build dashboards for FinEdge's risk management team.",
       location: "Pune",
@@ -258,6 +260,7 @@ async function seedDrives(tpo, recruiter1, recruiter2) {
     {
       companyName: "OrbitalWorks Aerospace",
       jobRole: "Mechanical Design Intern",
+      requiredSkills: ["CAD", "Thermodynamics", "Mechanics", "SolidWorks"],
       description:
         "Internship supporting the structural design team on satellite component fabrication.",
       location: "Hyderabad",
@@ -281,6 +284,7 @@ async function seedDrives(tpo, recruiter1, recruiter2) {
     {
       companyName: "Quantix Systems",
       jobRole: "Backend Engineer",
+      requiredSkills: ["Node.js", "REST APIs", "MongoDB", "System Design", "DBMS"],
       description:
         "Build and scale distributed backend services for Quantix's enterprise clients.",
       location: "Remote",
@@ -302,6 +306,7 @@ async function seedDrives(tpo, recruiter1, recruiter2) {
     {
       companyName: "Verdant Infra",
       jobRole: "Site Engineer",
+      requiredSkills: ["AutoCAD", "Structural Analysis", "Surveying"],
       description:
         "On-site civil engineering role supporting Verdant's commercial construction projects.",
       location: "Mumbai",

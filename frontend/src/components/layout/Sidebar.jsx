@@ -7,6 +7,8 @@ import {
   Users,
   PlusCircle,
   Building2,
+  Sparkles,
+  Mic,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth.js";
 import { ROLES } from "../../utils/constants.js";
@@ -15,6 +17,8 @@ const NAV_ITEMS_BY_ROLE = {
   [ROLES.STUDENT]: [
     { to: "/student/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { to: "/student/drives", label: "Placement Drives", icon: Briefcase },
+    { to: "/student/plans", label: "Preparation", icon: Sparkles },
+    { to: "/student/interviews", label: "Mock Interviews", icon: Mic },
     { to: "/student/applications", label: "My Applications", icon: FileText },
     { to: "/student/profile", label: "My Profile", icon: UserCircle },
   ],

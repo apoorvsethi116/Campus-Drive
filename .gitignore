@@ -1,8 +1,16 @@
+
 node_modules/
 .env
-.DS_Store
+.env.*
+!.env.example
+!**/.env.example
 dist/
 build/
 *.log
+
+
+.DS_Store
+Thumbs.db
+
 atlas-credentials.env
 campusdrive-interview-guide.md

@@ -30,6 +30,10 @@ function toFormState(profile) {
     phone: profile.phone || "",
     skills: (profile.skills || []).join(", "),
     collegeId: profile.collegeId || "",
+    graduationYear: String(profile.graduationYear ?? ""),
+    resumeSummary: profile.resumeSummary || "",
+    // one per line: Title | description | Tech1, Tech2
+    projects: (profile.projects || []).map((x) => [x.title, x.description, (x.techStack || []).join(", ")].join(" | ")).join("\n"),
   };
 }
 
@@ -103,6 +107,17 @@ export function Profile() {
         .map((s) => s.trim())
         .filter(Boolean),
       collegeId: form.collegeId,
+      graduationYear: Number(form.graduationYear),
+      resumeSummary: form.resumeSummary,
+      projects: form.projects
+        .split("\n")
+        .map((line) => line.split("|").map((x) => x.trim()))
+        .filter(([title]) => title)
+        .map(([title, description = "", tech = ""]) => ({
+          title,
+          description,
+          techStack: tech.split(",").map((t) => t.trim()).filter(Boolean),
+        })),
     };
 
     setIsSaving(true);
@@ -226,6 +241,22 @@ export function Profile() {
           onChange={handleChange}
           placeholder="Comma-separated, e.g. React, Node.js, SQL"
         />
+
+        <Input id="graduationYear" name="graduationYear" type="number" label="Graduation year" value={form.graduationYear} onChange={handleChange} />
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="projects" className="text-sm font-medium text-slate-700">Projects (used by AI features)</label>
+          <textarea id="projects" name="projects" rows={4} value={form.projects} onChange={handleChange}
+            placeholder={"One per line: Title | what it does | React, Node.js"}
+            className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-500" />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="resumeSummary" className="text-sm font-medium text-slate-700">Resume summary (optional)</label>
+          <textarea id="resumeSummary" name="resumeSummary" rows={4} maxLength={3000} value={form.resumeSummary} onChange={handleChange}
+            placeholder="Paste key resume text so AI plans and interviews reflect your experience"
+            className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-500" />
+        </div>
 
         <Button type="submit" isLoading={isSaving} className="mt-2 w-full sm:w-auto">
           Save changes

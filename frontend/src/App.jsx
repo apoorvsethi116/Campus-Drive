@@ -10,6 +10,11 @@ import { Dashboard as StudentDashboard } from "./pages/student/Dashboard.jsx";
 import { PlacementDrives } from "./pages/student/PlacementDrives.jsx";
 import { DriveDetails } from "./pages/student/DriveDetails.jsx";
 import { MyApplications } from "./pages/student/MyApplications.jsx";
+import { PreparationPlan } from "./pages/student/PreparationPlan.jsx";
+import { PrepPlans } from "./pages/student/PrepPlans.jsx";
+import { Interviews } from "./pages/student/Interviews.jsx";
+import { InterviewSetup } from "./pages/student/InterviewSetup.jsx";
+import { InterviewRoom } from "./pages/student/InterviewRoom.jsx";
 import { Profile as StudentProfile } from "./pages/student/Profile.jsx";
 
 import { Dashboard as TpoDashboard } from "./pages/tpo/Dashboard.jsx";
@@ -37,6 +42,11 @@ export default function App() {
           <Route path="/student/drives" element={<PlacementDrives />} />
           <Route path="/student/drives/:driveId" element={<DriveDetails />} />
           <Route path="/student/applications" element={<MyApplications />} />
+          <Route path="/student/plans" element={<PrepPlans />} />
+          <Route path="/student/plans/:driveId" element={<PreparationPlan />} />
+          <Route path="/student/interviews" element={<Interviews />} />
+          <Route path="/student/interviews/new" element={<InterviewSetup />} />
+          <Route path="/student/interviews/:id" element={<InterviewRoom />} />
           <Route path="/student/profile" element={<StudentProfile />} />
         </Route>
       </Route>
