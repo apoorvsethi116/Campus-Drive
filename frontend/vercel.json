@@ -1,8 +1,9 @@
+
 {
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://https://campus-drive-0hod.onrender.com//api/:path*"
+      "destination": "https://campus-drive-0hod.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
